@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-deadline="2026-11-16T00:00:00+01:00" data-price-after="15000">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,8 +23,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Founding-price deadline: data-deadline / data-price-after on <html> above. Runs before paint so the old price never flashes. -->
-  <script>(function (d) { var t = Date.parse(d.getAttribute('data-deadline')); if (t && t <= Date.now()) d.classList.add('is-expired'); })(document.documentElement);</script>
 
   <!-- Ad pixels: only load on the live site so local previews don't send test visits.
        Extra events (ViewContent, InitiateCheckout) are sent from script.js. -->
@@ -72,11 +70,6 @@
 
 
     <div class="hero__content">
-      <div class="offer offer--top" aria-label="Founding price countdown" data-before-deadline>
-        <span class="offer__tag"><span class="offer__live" aria-hidden="true"></span>Founding price ends in</span>
-        <div class="countdown" data-countdown role="timer" aria-label="Time left at the founding price"><span class="countdown__unit"><b data-cd="d">00</b><small>days</small></span><span class="countdown__unit"><b data-cd="h">00</b><small>hrs</small></span><span class="countdown__unit"><b data-cd="m">00</b><small>min</small></span><span class="countdown__unit"><b data-cd="s">00</b><small>sec</small></span></div>
-        <span class="offer__note">Then it goes up to ₦15,000</span>
-      </div>
       <div class="pill">
         <span class="pill__dot"></span>
         <span class="pill__text">Made for complete beginners in Nigeria</span>
@@ -85,10 +78,6 @@
       <h1 id="hero-title" class="hero__title">How To Generate Realistic AI Videos That <span class="hl">Double Your Current Monthly Income</span> With Just Your Smartphone - <span class="muted">Zero Experience Needed</span></h1>
 
       <p class="hero__sub">No face, no camera, no editing skills, no expensive tools - just a proven, step-by-step method already helping real Nigerians make $1K to $2K+ every month and millions of views on Instagram and Facebook.</p>
-
-      <div class="video media media--video is-filled" data-media="video" data-adapt="frame" data-key="hero-video" data-src="assets/videos/hero-video.mp4">
-        <video class="media__el" src="assets/videos/hero-video.mp4#t=0.1" controls playsinline preload="metadata"></video>
-      </div>
 
       <a href="#credibility" class="btn">
         Show me how please!
@@ -356,12 +345,7 @@
     </div>
     
   </div><div class="section-cta">
-      <a href="#checkout" class="btn" data-checkout>Claim discount offer now<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="offer" data-before-deadline>
-        <span class="offer__tag">🔥 Founding price ends in</span>
-        <div class="offer__prices"><s class="offer__old">₦15,000</s><span class="offer__arrow" aria-hidden="true">→</span><span class="offer__new">₦8,000</span></div>
-        <div class="countdown" data-countdown role="timer" aria-label="Time left at the founding price"><span class="countdown__unit"><b data-cd="d">00</b><small>days</small></span><span class="countdown__unit"><b data-cd="h">00</b><small>hrs</small></span><span class="countdown__unit"><b data-cd="m">00</b><small>min</small></span><span class="countdown__unit"><b data-cd="s">00</b><small>sec</small></span></div>
-      </div>
+      <a href="#checkout" class="btn" data-checkout>Get instant access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div></section>
 
   <div class="divider" data-section="Divider" data-screen-label="Divider" role="separator" aria-hidden="true"></div>
@@ -388,12 +372,12 @@
   <section id="price-offer-guarantee" data-section="Price Offer &amp; Guarantee" data-screen-label="11 · Price Offer &amp; Guarantee" aria-label="Price Offer &amp; Guarantee" class="sec" style="position:relative;overflow:hidden;background:#0A0A0A;padding:clamp(56px, 6.944vw, 100px) clamp(32px, 5.556vw, 80px) clamp(56px, 6.944vw, 100px)"><div style="position:absolute;left:50%;top:-80px;width:1100px;height:560px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,90,31,.16),transparent 65%);pointer-events:none"></div><div style="position:relative;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px">
   <div style="width:100%;padding:clamp(22px, 3.889vw, 56px) clamp(19px, 3.333vw, 48px);border-radius:32px;background:linear-gradient(180deg,#171717,#0F0F0F);border:1px solid rgba(255,90,31,.4);box-shadow:0 0 0 8px rgba(255,90,31,.05),0 30px 80px rgba(0,0,0,.5),0 0 120px rgba(255,90,31,.12);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;box-sizing:border-box">
     <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-  <div style="display:flex;align-items:center;gap:14px;font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(20px, 1.667vw, 24px);letter-spacing:-0.02em"><span style="color:#6B6B6B;text-decoration:line-through;text-decoration-color:#FF5A1F">₦120,000</span><span style="color:#4A4A4A" data-before-deadline>→</span><span style="color:#8C8C8C;text-decoration:line-through;text-decoration-color:#FF5A1F" data-before-deadline>₦15,000</span></div>
-  <span style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FF5A1F">Your Price Today</span>
-  <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(66px, 7.639vw, 110px);line-height:1;letter-spacing:-0.05em;color:#fff" data-price-now>₦8,000</span>
-</div><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty;font-size:18px">That's it. <strong style="color:#fff;font-weight:600">One time. No monthly subscription. Free updates forever.</strong></p><a class="hv-2 btn--glow" href="#checkout" data-checkout style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#FF5A1F;color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(255,90,31,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease">Claim discount offer now<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty;font-size:15px;color:#8C8C8C"><span data-before-deadline>This is the founding price. It ends <strong style="color:#fff;font-weight:600" data-deadline-text>Sunday 15 November at midnight</strong> — after that, it goes to ₦15,000.</span><span data-after-deadline>The founding price ended <span data-deadline-text>Sunday 15 November at midnight</span>.</span></p><span data-before-deadline style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.4);font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;letter-spacing:-0.01em;color:#fff;text-align:center;text-wrap:balance"><span aria-hidden="true">🔥</span>The lowest price this will ever be</span>
+  <div style="display:flex;align-items:center;gap:14px;font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(20px, 1.667vw, 24px);letter-spacing:-0.02em"><span style="color:#6B6B6B;text-decoration:line-through;text-decoration-color:#FF5A1F">₦120,000</span></div>
+  <span style="font-family:Inter,sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FF5A1F">Your Price</span>
+  <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(66px, 7.639vw, 110px);line-height:1;letter-spacing:-0.05em;color:#fff">₦8,500</span>
+</div><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty;font-size:18px">That's it. <strong style="color:#fff;font-weight:600">One time. No monthly subscription. Free updates forever.</strong></p><a class="hv-2 btn--glow" href="#checkout" data-checkout style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#FF5A1F;color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(255,90,31,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease">Get instant access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
   </div>
-  <div style="border-radius:24px;background:#121212;border:1px solid #232323;width:100%"><div style="padding:28px 32px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;align-items:start"><span style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.25);color:#FF5A1F"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#fff">7 Day “Make One Video” Guarantee</h3><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty;font-size:16px">Follow the steps and make your first AI video within 7 days. If you do that and still feel it wasn't worth <span data-price-now>₦8,000</span>, email me and <strong style="color:#fff;font-weight:600">I'll refund every naira.</strong> You have nothing to lose by starting.</p></div></div></div>
+  <div style="border-radius:24px;background:#121212;border:1px solid #232323;width:100%"><div style="padding:28px 32px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;align-items:start"><span style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.25);color:#FF5A1F"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#fff">7 Day “Make One Video” Guarantee</h3><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty;font-size:16px">Follow the steps and make your first AI video within 7 days. If you do that and still feel it wasn't worth <span>₦8,500</span>, email me and <strong style="color:#fff;font-weight:600">I'll refund every naira.</strong> You have nothing to lose by starting.</p></div></div></div>
 </div></section>
 
   <div class="divider" data-section="Divider" data-screen-label="Divider" role="separator" aria-hidden="true"></div>
@@ -414,32 +398,10 @@
 
   <!-- ============ Section 13 · Final Call to Action ============ -->
   <section id="final-call-to-action" data-section="Final Call to Action" data-screen-label="13 · Final Call to Action" aria-labelledby="final-call-to-action-title" class="sec" style="position:relative;padding:clamp(56px, 6.944vw, 100px) clamp(32px, 5.556vw, 80px) clamp(56px, 6.944vw, 100px)"><div style="position:absolute;left:50%;top:auto;bottom:-260px;width:1100px;height:560px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,90,31,.16),transparent 65%);pointer-events:none"></div><div style="position:relative;max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
-  <h2 id="final-call-to-action-title" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(26px, 3.4vw, 36px);line-height:1.2;letter-spacing:-0.035em;color:#fff;text-wrap:balance;font-size:clamp(26px, 3.4vw, 36px)">You've Got a <span style="color:#FF5A1F">Simple Choice</span> to Make</h2><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">You've seen the videos. You've seen the proof. You've seen exactly what's inside — and what it's really worth.</p><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">So it comes down to this: stay on the sidelines and keep watching other people win with this… or <strong style="color:#fff;font-weight:600">spend one afternoon learning the skill and become one of them.</strong></p><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">Everything — the full guide plus all 4 bonuses (<strong style="color:#fff;font-weight:600">₦120,000 in real value</strong>) — for a <span style="color:#FF5A1F">one-time <span data-price-now>₦8,000</span>.</span> No subscription. Backed by a 7-day guarantee: follow the steps and make your first realistic AI video within 7 days. If you do that and feel it wasn't worth it, email me for a full refund. The only real risk is not starting.</p>
-  <div class="r-pill" style="margin-top:24px;display:inline-flex;align-items:center;gap:20px;padding:10px 10px 10px 28px;border-radius:999px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(20px, 1.806vw, 26px);letter-spacing:-0.03em;color:#fff" data-price-now>₦8,000</span><a class="hv-2" href="#checkout" data-checkout style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#FF5A1F;color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(255,90,31,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease"><span data-before-deadline>Lock in ₦8,000 before the price goes up</span><span data-after-deadline>Get instant access</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+  <h2 id="final-call-to-action-title" style="margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(26px, 3.4vw, 36px);line-height:1.2;letter-spacing:-0.035em;color:#fff;text-wrap:balance;font-size:clamp(26px, 3.4vw, 36px)">You've Got a <span style="color:#FF5A1F">Simple Choice</span> to Make</h2><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">You've seen the videos. You've seen the proof. You've seen exactly what's inside — and what it's really worth.</p><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">So it comes down to this: stay on the sidelines and keep watching other people win with this… or <strong style="color:#fff;font-weight:600">spend one afternoon learning the skill and become one of them.</strong></p><p style="margin:0;font-family:Inter,sans-serif;font-size:19px;line-height:1.75;color:#B3B3B3;text-wrap:pretty">Everything — the full guide plus all 4 bonuses (<strong style="color:#fff;font-weight:600">₦120,000 in real value</strong>) — for a <span style="color:#FF5A1F">one-time <span>₦8,500</span>.</span> No subscription. Backed by a 7-day guarantee: follow the steps and make your first realistic AI video within 7 days. If you do that and feel it wasn't worth it, email me for a full refund. The only real risk is not starting.</p>
+  <div class="r-pill" style="margin-top:24px;display:inline-flex;align-items:center;gap:20px;padding:10px 10px 10px 28px;border-radius:999px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(20px, 1.806vw, 26px);letter-spacing:-0.03em;color:#fff">₦8,500</span><a class="hv-2" href="#checkout" data-checkout style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;background:#FF5A1F;color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(255,90,31,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease">Get instant access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div></section>
 
-
-  <!-- ============ Offer Pop-up (opens when the Price Offer & Guarantee section is reached) ============ -->
-  <div class="offer-modal" id="offer-modal" data-section="Offer Pop-up" data-screen-label="Offer Pop-up" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title" hidden>
-    <div class="offer-modal__backdrop" data-modal-close></div>
-    <div class="offer-modal__card">
-      <button type="button" class="offer-modal__close" data-modal-close aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="offer-modal__panel">
-        <span class="offer-modal__emoji" aria-hidden="true">✋</span>
-        <h2 class="offer-modal__title" id="offer-modal-title">Wait — your <span class="hl">₦8,000</span> founding spot is still open</h2>
-        <p class="offer-modal__text">The founding price ends <strong data-deadline-text>Sunday 15 November at midnight</strong>. After that, it becomes <strong>₦15,000</strong> — and it will never be this low again. Locking it in takes 2 minutes.</p>
-        <div class="offer offer--modal">
-        <span class="offer__tag">🔥 Founding price ends in</span>
-        <div class="offer__prices"><s class="offer__old">₦15,000</s><span class="offer__arrow" aria-hidden="true">→</span><span class="offer__new">₦8,000</span></div>
-        <div class="countdown" data-countdown role="timer" aria-label="Time left at the founding price"><span class="countdown__unit"><b data-cd="d">00</b><small>days</small></span><span class="countdown__unit"><b data-cd="h">00</b><small>hrs</small></span><span class="countdown__unit"><b data-cd="m">00</b><small>min</small></span><span class="countdown__unit"><b data-cd="s">00</b><small>sec</small></span></div>
-      </div>
-      </div>
-      <a href="#checkout" class="btn btn--glow offer-modal__cta" data-checkout>Claim discount offer ASAP<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button type="button" class="offer-modal__skip" data-modal-close>No thanks, I'll pay ₦15,000 later</button>
-    </div>
-  </div>
 
   <!-- ============ Checkout Pop-up (details → Paystack → thank-you page) ============ -->
   <div class="offer-modal co" id="checkout-modal" data-section="Checkout Pop-up" data-screen-label="Checkout Pop-up" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
@@ -460,7 +422,7 @@
           </div>
           <div class="co__summary">
             <span class="co__product">From Photo to Viral Video: The Realistic AI Method <span class="co__plus">+ 4 bonuses</span></span>
-            <span class="co__price"><s data-before-deadline>₦15,000</s><strong data-pay="amount">₦8,000</strong></span>
+            <span class="co__price"><strong data-pay="amount">₦8,500</strong></span>
           </div>
           <label class="co__field" data-co-field="name">
             <span class="co__label">Full name</span>
@@ -477,7 +439,7 @@
             <span class="co__phone"><span class="co__prefix">🇳🇬 +234</span><input class="co__input" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="801 234 5678" required></span>
             <span class="co__err">Please enter a valid Nigerian phone number.</span>
           </label>
-          <button type="submit" class="btn btn--glow co__submit" data-co-pay><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-co-pay-label>Pay <span data-pay="amount">₦8,000</span> securely</span></button>
+          <button type="submit" class="btn btn--glow co__submit" data-co-pay><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-co-pay-label>Pay <span data-pay="amount">₦8,500</span> securely</span></button>
           <p class="co__err co__err--pay" data-co-pay-err role="alert"></p>
           <p class="co__fine">Secured by Paystack · Pay by bank transfer</p>
         </form>
@@ -495,25 +457,10 @@
     </div>
   </div>
 
-  <!-- ============ Purchase notification toast (every 30s) ============ -->
-  <div class="toast" id="purchase-toast" data-section="Purchase Notification" data-screen-label="Purchase Notification" role="status" aria-live="polite" hidden>
-    <span class="toast__icon" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
-    </span>
-    <div class="toast__body">
-      <strong class="toast__name" data-toast-name>Chinedu O.</strong>
-      <p class="toast__text">just bought <strong data-toast-product>From Photo to Viral Video: The Realistic AI Method</strong> 🎉</p>
-      <span class="toast__meta"><span class="toast__dot"></span><span data-toast-time>Just now</span></span>
-    </div>
-    <button type="button" class="toast__close" data-toast-close aria-label="Dismiss">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
-
   <!-- ============ Sticky Offer Bar (footer) ============ -->
-  <aside class="offerbar" id="sticky-offer-bar" data-section="Sticky Offer Bar" data-screen-label="Sticky Offer Bar" aria-label="Founding price offer">
-    <p class="offerbar__text"><span class="offerbar__price"><span aria-hidden="true">🔥</span> <strong data-price-now>₦8,000</strong></span> <span class="offerbar__label" data-before-deadline>founding price&nbsp;</span><span class="offerbar__rest" data-before-deadline><span class="offerbar__sep">·</span> <span class="offerbar__more">ends in <span data-countdown-text>2d 00h 00m</span>&nbsp;<span class="offerbar__sep">·</span> </span>then ₦15,000</span><span class="offerbar__label" data-after-deadline>one-time payment</span></p>
-    <a href="#checkout" class="offerbar__cta" data-checkout>Claim discount offer now <span aria-hidden="true">→</span></a>
+  <aside class="offerbar" id="sticky-offer-bar" data-section="Sticky Offer Bar" data-screen-label="Sticky Offer Bar" aria-label="Price">
+    <p class="offerbar__text"><span class="offerbar__price"><strong>₦8,500</strong></span> <span class="offerbar__label">one-time payment</span></p>
+    <a href="#checkout" class="offerbar__cta" data-checkout>Get instant access <span aria-hidden="true">→</span></a>
   </aside>
 
   <script src="script.js"></script>

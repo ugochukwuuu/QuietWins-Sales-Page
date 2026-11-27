@@ -5,8 +5,8 @@ A single-page sales site. Plain HTML, CSS and JavaScript: no framework and no bu
 ```
 index.html        the page
 styles.css        all styles
-script.js         sliders, FAQ, offer pop-up, checkout pop-up (Paystack), sticky bar, purchase notifications
-offer.json        offer numbers, buyer names and checkout settings (edit this, not the code)
+script.js         sliders, FAQ, checkout pop-up (Paystack), sticky price bar
+offer.json        checkout settings (edit this, not the code)
 thank-you.html    page buyers land on after paying: Telegram group link (+ thank-you.css, thank-you.js)
 email/            Google Sheet script (logs checkouts, sends the welcome email) and a preview of that email
 favicon.svg       browser tab icon
@@ -19,7 +19,7 @@ design-reference/ the original design files (not used by the live page)
 ## Running it
 
 The page has to be opened from a web address, not by double-clicking `index.html`.
-Browsers block `offer.json` for files opened straight from disk, so the purchase notifications would not run.
+Browsers block `offer.json` for files opened straight from disk, so checkout would not work.
 
 Any static host works (GitHub Pages, Netlify, Vercel, cPanel). To preview on your computer:
 
@@ -37,33 +37,9 @@ Then open http://localhost:5173.
 | `checkout.amount` | Amount charged, in naira |
 | `checkout.leadEndpoint` | The Google Sheet web-app link (ends in `/exec`), see below |
 | `checkout.thankYouUrl` | Page buyers are sent to after paying |
-| `notifications.everySeconds` | How often the purchase notification appears |
-| `notifications.visibleSeconds` | How long each notification stays on screen |
-| `notifications.sound` | `true` plays a short "ching" (only after the visitor has tapped or scrolled the page) |
-| `notifications.product` | Product name shown in the notification |
-| `notifications.buyers` | Names shown in the notifications, picked in random order |
 
-Prices shown on the page (₦8,000, ₦15,000, the value stack) are written directly in `index.html`.
+Prices shown on the page (₦8,500 and the value stack) are written directly in `index.html`.
 If the price changes, also update `checkout.amount`, `PRODUCT.value` in `script.js` and `thank-you.js`, and `EXPECTED_AMOUNT_KOBO` in `email/apps-script.gs`.
-
-## Founding-price deadline (countdown)
-
-The deadline and the price after it are on the `<html>` tag at the top of `index.html`:
-
-```html
-<html lang="en" data-deadline="2026-11-16T00:00:00+01:00" data-price-after="15000">
-```
-
-`+01:00` is Lagos time. `2026-11-16T00:00:00` means midnight at the end of Sunday 15 November.
-The countdowns (top of the page, the offer under the bonuses, the "Wait…" pop-up and the sticky bar) and the
-written date ("Sunday 15 November at midnight") all follow this value.
-
-When the deadline passes, for new visitors and live for anyone on the page:
-every price switches to `data-price-after`, checkout charges that amount, the countdowns, the "Wait…" pop-up and
-the "lowest price" pill disappear, and the buttons read "Get instant access".
-
-To run a new discount window, change `data-deadline` to the new end time (and `checkout.amount` in `offer.json`
-if the discount price changes).
 
 ## Replacing media
 
@@ -71,7 +47,6 @@ Keep the same file names and the page picks the new files up automatically.
 
 | Section | Files | Notes |
 |---|---|---|
-| Hero video | `videos/hero-video.mp4` | The frame takes the shape of the video |
 | AI video slider | `videos/ai-video-1.mp4` … `ai-video-4.mp4` | 9:16 |
 | Comment reactions | `images/reaction-1.png` … `reaction-4.png` | Shown whole, never cropped |
 | Faceless pages (switches every 4s) | `images/faceless-page-1.webp` … `faceless-page-3.webp` | Cropped from the top |
@@ -84,7 +59,7 @@ If you use a different file type (for example `.jpg`), update the matching `src`
 
 ## Checkout (Paystack) and the Google Sheet
 
-Every "Claim discount offer" button opens the checkout pop-up. The visitor enters name, email and phone, presses
+Every "Get instant access" button opens the checkout pop-up. The visitor enters name, email and phone, presses
 **Pay**, pays in the Paystack window and lands on `thank-you.html` with the Telegram link.
 
 Each step is added as a row to a Google Sheet. Rows from one attempt share the same reference (`QW-XXXXXX`):
@@ -126,7 +101,7 @@ They only switch on when the page is served from quietwins.online, so local prev
 | `InitiateCheckout` (both) | The checkout pop-up opens |
 | `Purchase` (Meta) / `CompletePayment` (TikTok) | The thank-you page loads after a payment (once per payment reference) |
 
-Events carry the product name, `value: 8000` and `currency: NGN`, set in `PRODUCT` near the bottom of `script.js`.
+Events carry the product name, `value: 8500` and `currency: NGN`, set in `PRODUCT` near the bottom of `script.js`.
 If the price changes, update `PRODUCT.value` too (in `script.js` and `thank-you.js`).
 
 ## Link previews

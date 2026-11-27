@@ -1,68 +1,12 @@
 /* =========================================================
    Quietwins landing page — script.js
-   Offer numbers, buyer names and the checkout settings come from offer.json.
+   The checkout settings come from offer.json.
    ========================================================= */
 (function () {
   'use strict';
 
   const POPUP_TRIGGER = '#price-offer-guarantee';
   const pad = n => String(n).padStart(2, '0');
-
-  /* ---------- Founding-price deadline + live countdowns ----------
-     The deadline and the price after it are set on <html data-deadline data-price-after> in index.html.
-     When time is up, html.is-expired hides the discount parts (styles.css), every [data-price-now]
-     switches to the after-deadline price and checkout charges it. This also happens live,
-     for anyone watching the timer reach zero. */
-  const Deadline = (() => {
-    const root = document.documentElement;
-    const end = Date.parse(root.dataset.deadline || '');
-    const priceAfter = +root.dataset.priceAfter || 0;
-    const naira = n => '₦' + Number(n).toLocaleString('en-NG');
-    const isExpired = () => !!end && end <= Date.now();
-    const waiting = [];
-    let timer;
-
-    // "Sunday 15 November at midnight" (a midnight deadline is the end of the day before), in Lagos time
-    if (end) {
-      const tz = { timeZone: 'Africa/Lagos' };
-      const time = new Intl.DateTimeFormat('en-GB', { ...tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(end);
-      const midnight = time === '00:00';
-      const day = new Intl.DateTimeFormat('en-GB', { ...tz, weekday: 'long', day: 'numeric', month: 'long' }).format(midnight ? end - 1 : end);
-      const at = midnight ? 'midnight' : new Intl.DateTimeFormat('en-GB', { ...tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(end);
-      document.querySelectorAll('[data-deadline-text]').forEach(el => { el.textContent = `${day} at ${at}`; });
-    }
-
-    function tick() {
-      const left = Math.max(0, end - Date.now()), t = Math.floor(left / 1000);
-      const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
-      document.querySelectorAll('[data-countdown]').forEach(el => {
-        el.querySelector('[data-cd="d"]').textContent = pad(d);
-        el.querySelector('[data-cd="h"]').textContent = pad(h);
-        el.querySelector('[data-cd="m"]').textContent = pad(m);
-        el.querySelector('[data-cd="s"]').textContent = pad(sec);
-      });
-      const short = d ? `${d}d ${pad(h)}h ${pad(m)}m` : `${pad(h)}h ${pad(m)}m ${pad(sec)}s`;
-      document.querySelectorAll('[data-countdown-text]').forEach(el => { el.textContent = short; });
-      if (!left) expire();
-    }
-    function expire() {
-      clearInterval(timer);
-      root.classList.add('is-expired');
-      if (priceAfter) document.querySelectorAll('[data-price-now]').forEach(el => { el.textContent = naira(priceAfter); });
-      // There's no discount any more, so "Claim discount offer now" becomes "Get instant access"
-      document.querySelectorAll('[data-checkout]').forEach(a => {
-        a.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/claim discount offer (now|asap)/i, 'Get instant access'); });
-      });
-      waiting.splice(0).forEach(fn => fn(priceAfter));
-    }
-    if (end) { tick(); if (!isExpired()) timer = setInterval(tick, 1000); }
-
-    return {
-      isExpired,
-      // Runs fn(priceAfter) now if the deadline has passed, otherwise the moment it does
-      onExpire(fn) { if (isExpired()) fn(priceAfter); else waiting.push(fn); },
-    };
-  })();
 
   /* ---------- Sticky offer bar: appears once the product has been introduced ---------- */
   (function () {
@@ -226,92 +170,10 @@
     });
   });
 
-  /* ---------- Offer pop-up (once per visit, when the price section is reached) ---------- */
-  (function () {
-    const modal = document.getElementById('offer-modal');
-    if (!modal) return;
-    let lastFocus;
-    function open() {
-      if (!modal.hidden || Deadline.isExpired()) return;
-      lastFocus = document.activeElement;
-      modal.hidden = false;
-      document.body.classList.add('modal-open');
-      modal.querySelector('.offer-modal__cta').focus({ preventScroll: true });
-    }
-    function close() {
-      modal.hidden = true;
-      document.body.classList.remove('modal-open');
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    }
-    modal.querySelectorAll('[data-modal-close]').forEach(b => b.addEventListener('click', close));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
-    const trigger = document.querySelector(POPUP_TRIGGER);
-    if (trigger && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        if (entries.some(e => e.isIntersecting)) { io.disconnect(); open(); }
-      }, { rootMargin: '0px 0px -55% 0px' }); // fires when the section's top passes ~45% of the screen
-      io.observe(trigger);
-    }
-  })();
-
-  /* ---------- "Ching" sound (synthesised, no audio file needed) ---------- */
-  const Ching = (() => {
-    let ctx, unlocked = false, enabled = true;
-    const unlock = () => {
-      if (unlocked) return;
-      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); unlocked = true; } catch (e) {}
-    };
-    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, unlock, { once: true, passive: true }));
-    function tone(freq, start, dur, gain) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(freq, start);
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(gain, start + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-      o.connect(g).connect(ctx.destination); o.start(start); o.stop(start + dur + 0.02);
-    }
-    return {
-      set enabled(v) { enabled = v; },
-      play() {
-        if (!enabled || !unlocked || !ctx) return;
-        const t = ctx.currentTime;
-        [[0, 1], [0.13, 0.85]].forEach(([d, v]) => {
-          tone(2093, t + d, 0.55, 0.18 * v); tone(3136, t + d, 0.4, 0.09 * v); tone(4186, t + d, 0.25, 0.05 * v);
-        });
-      },
-    };
-  })();
-
-  /* ---------- Purchase notifications ---------- */
-  function startNotifications(cfg) {
-    const toast = document.getElementById('purchase-toast');
-    if (!toast || !cfg.buyers || !cfg.buyers.length) return;
-    const nameEl = toast.querySelector('[data-toast-name]'), timeEl = toast.querySelector('[data-toast-time]');
-    const productEl = toast.querySelector('[data-toast-product]');
-    if (productEl && cfg.product) productEl.textContent = cfg.product;
-    Ching.enabled = cfg.sound !== false;
-    const pool = cfg.buyers.slice().sort(() => Math.random() - 0.5);
-    let n = 0, hideT;
-    function hide() { toast.classList.remove('is-visible'); clearTimeout(hideT); setTimeout(() => { if (!toast.classList.contains('is-visible')) toast.hidden = true; }, 450); }
-    function show() {
-      nameEl.textContent = pool[n++ % pool.length];
-      timeEl.textContent = 'Just now';
-      toast.hidden = false;
-      requestAnimationFrame(() => toast.classList.add('is-visible'));
-      Ching.play();
-      clearTimeout(hideT);
-      hideT = setTimeout(hide, (cfg.visibleSeconds || 6) * 1000);
-    }
-    toast.querySelector('[data-toast-close]').addEventListener('click', hide);
-    setInterval(show, (cfg.everySeconds || 30) * 1000);
-  }
-
   /* ---------- Ad pixel events (TikTok + Meta) ----------
      The base pixels and PageView live in <head>; they only exist on the live domain.
-     If the price changes, update PRODUCT.value so ad reports show the right amount
-     (after the deadline it switches to data-price-after automatically). */
-  const PRODUCT = { id: 'photo-to-viral-video', name: 'From Photo to Viral Video: The Realistic AI Method', value: 8000, currency: 'NGN' };
-  Deadline.onExpire(price => { if (price) PRODUCT.value = price; });
+     If the price changes, update PRODUCT.value so ad reports show the right amount */
+  const PRODUCT = { id: 'photo-to-viral-video', name: 'From Photo to Viral Video: The Realistic AI Method', value: 8500, currency: 'NGN' };
 
   function trackEvent(name) {
     try {
@@ -410,8 +272,6 @@
     function busy(on, label) { payBtn.disabled = on; payLabel.innerHTML = on ? label : payLabelHTML; }
     function step(i) { steps.forEach((s, n) => { s.classList.toggle('is-active', n === i); s.classList.toggle('is-done', n < i); }); }
     function open() {
-      const offer = document.getElementById('offer-modal');
-      if (offer && !offer.hidden) offer.querySelector('[data-modal-close]').click();
       loadSdk().catch(() => {});
       lastFocus = document.activeElement;
       ['name', 'email', 'phone'].forEach(k => { if (buyer[k] && !form[k].value) form[k].value = buyer[k]; });
@@ -511,8 +371,6 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       if (data.checkout) Checkout.configure(data.checkout);
-      Deadline.onExpire(price => { if (price) Checkout.configure({ amount: price }); });
-      if (data.notifications) startNotifications(data.notifications);
     })
     .catch(err => console.warn('offer.json could not be loaded; showing the numbers written in index.html.', err));
 })();
